@@ -60,4 +60,18 @@ class LinkedQueue:
 
     def huy_yeu_cau(self, ma):
         # PHA_2 (Câu 6)
-        pass
+        prev = None
+        cur = self.head
+        while cur is not None:
+            if cur.value == ma:
+                if prev is None:
+                    self.head = cur.next
+                else:
+                    prev.next = cur.next
+                if cur is self.tail:
+                    self.tail = prev
+                self._size -= 1
+                return True
+            prev = cur
+            cur = cur.next
+        return False
